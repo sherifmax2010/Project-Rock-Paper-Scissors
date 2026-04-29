@@ -25,24 +25,26 @@ function playRound(humanChoice,computerChoice){
     (humanChoice == "scissors" && computerChoice == "paper") ||
     (humanChoice == "paper" && computerChoice == "rock")){
         humanScore++;
-        console.log(`You win! ${humanChoice} beats ${computerChoice}`)
+        console.log(`You win! ${humanChoice} beats ${computerChoice}`);
+        console.log(`My score : ${computerScore} , your Score : ${humanScore}`);
     }else if (humanChoice == computerChoice){
-        console.log(`Tie! ${humanChoice} equal ${computerChoice}`)        
+        console.log(`Tie! ${humanChoice} equal ${computerChoice}`) ;
+        console.log(`My score : ${computerScore} , your Score : ${humanScore}`);       
     }else if ((computerChoice == "rock" && humanChoice == "scissors") ||
     (computerChoice == "scissors" && humanChoice == "paper") ||
-    (computerChoice == "scissors" && humanChoice == "paper")){
+    (computerChoice == "paper" && humanChoice == "rock")){
         computerScore++;
         console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
-    }else if (){
-        computerScore++;
-    }else if (computerChoice == "paper" && humanChoice == "rock"){
-        computerScore++;
+        console.log(`My score : ${computerScore} , your Score : ${humanScore}`);
     }
-    
-    
 }
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
 
-playRound(humanSelection, computerSelection);
-console.log(playRound());
+function playGame(){
+    for (let i = 1 ; i <= 5; i++){
+         playRound(getHumanChoice(), getComputerChoice());
+    }
+}
+
+
+
+playGame();
